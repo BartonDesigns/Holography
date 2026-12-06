@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <title>H1 split-beam transmission hologram: table layout (top view)</title>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/>
+        </marker>
+    </defs>
+
+    <rect width="960" height="620" fill="#0a0a0a"/>
+    <text x="40" y="44" fill="#ffffff" font-size="22" font-weight="700">H1 transmission master: table layout (top view)</text>
+    <text x="40" y="68" fill="rgba(255,255,255,0.6)" font-size="13">Reference and object light reach the film from the same side. Not to scale.</text>
+
+    <!-- sandbox -->
+    <rect x="30" y="90" width="900" height="470" rx="12" fill="#1a1a1a" stroke="rgba(255,255,255,0.15)" stroke-dasharray="6 6"/>
+    <text x="46" y="548" fill="rgba(255,255,255,0.4)" font-size="12">Sandbox table ~120 x 80 cm, isolated on inner tubes</text>
+
+    <!-- expanded reference beam -->
+    <polygon points="560,190 806,290 806,470" fill="#4ade80" fill-opacity="0.14"/>
+    <!-- expanded object beam -->
+    <polygon points="430,500 610,370 640,450" fill="#4ade80" fill-opacity="0.14"/>
+    <!-- scattered object light -->
+    <polygon points="625,410 806,300 806,470" fill="#86efac" fill-opacity="0.08"/>
+
+    <!-- narrow beams -->
+    <g stroke="#4ade80" stroke-width="2.5" fill="none">
+        <line x1="150" y1="300" x2="226" y2="300"/>
+        <line x1="226" y1="300" x2="414" y2="300"/>
+        <line x1="420" y1="300" x2="552" y2="196" marker-end="url(#arrow)"/>
+        <line x1="226" y1="306" x2="226" y2="494"/>
+        <line x1="232" y1="500" x2="420" y2="500" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- laser -->
+    <rect x="60" y="282" width="90" height="36" rx="6" fill="#2a2a2a" stroke="#01a982" stroke-width="2"/>
+    <text x="105" y="305" fill="#ffffff" font-size="13" font-weight="600" text-anchor="middle">LASER</text>
+    <text x="105" y="338" fill="rgba(255,255,255,0.6)" font-size="11" text-anchor="middle">532 nm SLM</text>
+
+    <!-- shutter -->
+    <rect x="170" y="286" width="8" height="28" fill="#f59e0b"/>
+    <text x="174" y="276" fill="#f59e0b" font-size="11" text-anchor="middle">shutter</text>
+
+    <!-- beam splitter -->
+    <line x1="212" y1="286" x2="240" y2="314" stroke="#3b82f6" stroke-width="5"/>
+    <text x="250" y="284" fill="#3b82f6" font-size="11">BS</text>
+
+    <!-- M1 -->
+    <line x1="406" y1="305" x2="434" y2="295" stroke="#e5e7eb" stroke-width="5"/>
+    <text x="420" y="330" fill="#e5e7eb" font-size="11" text-anchor="middle">M1</text>
+
+    <!-- M2 -->
+    <line x1="212" y1="486" x2="240" y2="514" stroke="#e5e7eb" stroke-width="5"/>
+    <text x="200" y="528" fill="#e5e7eb" font-size="11" text-anchor="middle">M2</text>
+
+    <!-- L1 -->
+    <ellipse cx="558" cy="192" rx="5" ry="14" transform="rotate(-38 558 192)" fill="#8b5cf6"/>
+    <text x="540" y="168" fill="#8b5cf6" font-size="11">L1 expander / spatial filter</text>
+
+    <!-- L2 -->
+    <ellipse cx="426" cy="500" rx="5" ry="14" fill="#8b5cf6"/>
+    <text x="426" y="530" fill="#8b5cf6" font-size="11" text-anchor="middle">L2 expander</text>
+
+    <!-- object -->
+    <rect x="606" y="390" width="40" height="40" rx="4" fill="#9ca3af" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="626" y="452" fill="#ffffff" font-size="12" text-anchor="middle" font-weight="600">OBJECT</text>
+
+    <!-- film -->
+    <rect x="806" y="280" width="8" height="200" fill="#01a982"/>
+    <rect x="800" y="276" width="20" height="208" fill="none" stroke="rgba(255,255,255,0.35)"/>
+    <text x="826" y="300" fill="#01a982" font-size="13" font-weight="700">FILM</text>
+    <text x="826" y="318" fill="rgba(255,255,255,0.6)" font-size="11">between glass</text>
+    <text x="826" y="334" fill="rgba(255,255,255,0.6)" font-size="11">emulsion toward</text>
+    <text x="826" y="348" fill="rgba(255,255,255,0.6)" font-size="11">object</text>
+
+    <!-- angle annotation -->
+    <line x1="806" y1="380" x2="700" y2="380" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4 4"/>
+    <text x="712" y="372" fill="rgba(255,255,255,0.8)" font-size="12">~35-45°</text>
+
+    <!-- beam labels -->
+    <text x="300" y="290" fill="#4ade80" font-size="12">reference beam</text>
+    <text x="270" y="490" fill="#4ade80" font-size="12">object beam</text>
+
+    <!-- notes -->
+    <g font-size="12" fill="rgba(255,255,255,0.75)">
+        <text x="40" y="590">Match path lengths: laser→BS→M2→object→film ≈ laser→BS→M1→film (Δ &lt; 5 cm)</text>
+        <text x="580" y="590">Beam ratio ref:obj at film = 3:1 to 8:1</text>
+    </g>
+</svg>
