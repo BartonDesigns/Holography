@@ -30,8 +30,11 @@ What makes that image possible, and therefore what this kit must deliver:
 5. [Procedure: H1 transmission master](docs/procedure-h1-transmission.md): step by step
 6. [Safety](docs/safety.md): lasers and chemistry
 7. [Roadmap: H2, reflection, and video](docs/roadmap-h2-reflection-video.md)
+8. [Animated holograms: holo-GIFs, stereogram printer, SLM video](docs/animated-holograms.md)
 
-Diagram: [H1 transmission table layout](diagrams/h1-transmission-layout.svg)
+Diagrams: [H1 transmission table layout](diagrams/h1-transmission-layout.svg) · [stereogram printer layout](diagrams/stereogram-printer-layout.svg)
+
+Tools: [`tools/`](tools/) turns an animation (frames or a GIF) into printable stereogram exposures, sets up a Blender stereogram camera, and drives the slit printer.
 
 ## Status
 
