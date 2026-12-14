@@ -3,15 +3,17 @@
 Run inside Blender (Scripting workspace > Open > Run Script), or:
     blender scene.blend --python tools/blender_stereogram_camera.py
 
-TRACK mode (flat stereograms, options B and C in docs/animated-holograms.md):
-    A camera slides along X from -TRACK_LENGTH/2 to +TRACK_LENGTH/2 over frames 1..FRAMES,
-    always pointing straight ahead (-Y), with lens shift so the zero-parallax plane stays
+TRACK mode (the reflection hogel printer, docs/animated-reflection-printer.md):
+    A camera slides along X over frames 1..FRAMES, always pointing straight ahead (+Y), with
+    lens shift so the zero-parallax plane (the plate surface, through the origin) stays
     centred. Parallel cameras with shift, not toe-in, avoid keystone distortion.
+    The track spans the printer's viewing angle as seen from DISTANCE, and the lens frames
+    exactly PLATE_WIDTH at the zero-parallax plane, so each render maps column for column
+    onto the hogels. Model the scene at real size (metres): the reference is ~0.05 m wide.
 
-ORBIT mode (cylindrical multiplex, option D):
+ORBIT mode (turntable-style views):
     A camera on a pivot turns once around the origin over the frame range.
 
-Match the printer: TRACK_LENGTH / DISTANCE = slit travel / LCD-to-H1 distance.
 The scene's own animation should use the same frame range, so frame i is both
 moment i and viewpoint i.
 """
@@ -21,11 +23,13 @@ import math
 import bpy
 
 MODE = "TRACK"          # "TRACK" or "ORBIT"
-FRAMES = 120            # number of exposures (slit positions)
-DISTANCE = 3.0          # metres from camera line to the zero-parallax plane (through the origin)
-TRACK_LENGTH = 2.4      # metres; 2.4 / 3.0 matches a 240 mm slit run at 300 mm
-FOCAL_MM = 50.0
+FRAMES = 120            # number of views (= animation frames)
+VIEW_ANGLE_DEG = 49.0   # the printer's viewing angle: 2 * atan(LCD width / (2 * f_h))
+DISTANCE = 0.3          # metres from the camera line to the zero-parallax plane (viewing distance)
+PLATE_WIDTH = 0.05      # metres; width of the printed plate (the reference is ~50 mm)
 SENSOR_MM = 36.0
+TRACK_LENGTH = 2.0 * DISTANCE * math.tan(math.radians(VIEW_ANGLE_DEG / 2.0))
+FOCAL_MM = SENSOR_MM * DISTANCE / PLATE_WIDTH  # frames exactly PLATE_WIDTH at the plane
 HEIGHT = 0.0            # camera height (Z)
 NAME = "StereogramCam"
 

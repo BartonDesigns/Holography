@@ -2,47 +2,48 @@
 
 ## Media options
 
-| Media | Sensitive to | Use for | Sensitivity | Wet chemistry | Where (Dec 2026) |
+Everything here is for **reflection** recording, which needs an ultra-fine-grain emulsion
+(> 5000 lines/mm).
+
+| Media | Sensitive to | Role in this build | Exposure | Wet chemistry | Where (Dec 2026) |
 |---|---|---|---|---|---|
-| Slavich **PFG-01** (film/plates) | 600-680 nm (red) | Phase 1 red H1 / Denisyuk | ~80-100 µJ/cm² | Yes (JD-2) | Integraf: out of stock. Try GEOLA |
-| Slavich **VRP-M** (film/plates) | 488-532 nm (green) | **Phase 2 green H1, the reference look** | ~75 µJ/cm², 3000 lines/mm, 6-7 µm emulsion | Yes (JD-2) | GEOLA plates in stock (€160-860 + VAT); film €175-1,600 |
-| Ultimate **U04 / U08** | Panchromatic (dye options) | Very low noise, great for reflection/colour | See maker | Yes (Ultimate developer, €22) | U04 film out of stock when checked |
-| Covestro **Bayfol HX** photopolymer | Green (HX 120/200 variants) | Chemistry-free green holograms | Higher energy than silver halide | **No**, bleach with UV/white light | GEOLA (€51 and up) |
-| Litiholo instant film | Red (kit laser) | Phase 0 learning | n/a | No, self-developing | Litiholo kits $240-870 |
+| Slavich **VRP-M** plates/film | 488-532 nm (green) | Green channel, stage 1 | Bracket from the datasheet | Yes | GEOLA plates in stock (€160-860 + VAT); Integraf film out of stock |
+| Slavich **PFG-01** plates/film | 600-680 nm (red) | Red channel (stacked plates), TEA pseudo-colour with a red laser | Bracket from the datasheet | Yes | Integraf out of stock; check GEOLA |
+| Slavich **PFG-03C** plates | 457-700 nm (panchromatic) | Full colour on one plate, stage 3 | ~2-3 mJ/cm² (Integraf) | Yes (JD-2 / JD-4) | Integraf: out of stock ($285 for 30 x 2.5", $535 for 25 x 4x5" list). Check GEOLA |
+| Ultimate Holography emulsions | Green, red or panchromatic | Very low noise, excellent for colour reflection | See maker | Yes (Ultimate developer) | Some lines out of stock when checked |
+| Covestro **Bayfol HX** photopolymer | Green (HX 120/200) | Chemistry-free green channel; colour stays put | Much higher than silver halide | **No**, UV/white-light cure | GEOLA (from €51) |
 
 Notes:
-- **Silver halide supply is the project's biggest external risk.** Order Phase 2 film early and
-  store it sealed in a fridge. Let it reach room temperature before opening (condensation).
-- Glass plates stay flatter and move less. Film is cheaper and easier at large sizes; sandwich it
-  between two sheets of clean glass for exposure, emulsion side toward the object.
-- Find the emulsion side by touching a corner with a damp lip or finger: emulsion is slightly tacky.
+- **Supply is the project's biggest external risk.** Order early, store sealed in a fridge, and
+  let packages reach room temperature before opening (condensation).
+- Glass plates stay flatter than film. Film is easier to cut and laminate onto objects.
+- Find the emulsion side with a damp fingertip on a corner: the emulsion is slightly tacky.
 
 ## Exposure maths
 
-Exposure time = required energy density ÷ irradiance at the film.
+Exposure time = required energy density ÷ irradiance at the plate.
 
-Example, Phase 2, VRP-M 8"x10" (~516 cm²), 75 µJ/cm²:
-- If ~15 mW of a 100 mW laser reaches the film (after splitter, expanders, mirrors) →
-  15,000 µW / 516 cm² ≈ 29 µW/cm² → 75 / 29 ≈ **2.6 s**.
-- For 12"x16" (~774 cm²) at the same power → ~3.9 s.
+- **Still (Denisyuk):** 6 mW over a 50 x 75 mm plate (37.5 cm²) is 160 µW/cm². At 2.5 mJ/cm²
+  that is ~16 s.
+- **Printer (one hogel):** a 0.4 x 75 mm strip is 0.3 cm². With 8 mW reaching it (reference +
+  object), 2.5 mJ/cm² takes ~95 ms. Settle time, not exposure, sets the print speed.
 
-Example, Phase 1, PFG-01 4"x5" (~129 cm²), ~100 µJ/cm², 2 mW at the film → ~6.5 s.
-
-Always **bracket**: cut a test strip, expose at 0.5x, 1x, 2x, 4x the calculated time, process,
-and pick the brightest clean result. Datasheet sensitivity is a starting point, and aged film
-is slower.
+Always **bracket**: 0.5x, 1x, 2x, 4x the calculated dose on test strips (or a test print of short
+strips), process, and pick the brightest clean result. Datasheet figures are a starting point,
+and aged emulsion is slower.
 
 ## Darkroom
 
 - A room you can make fully dark. Tape over LEDs and door gaps.
-- **Safelight colour is the opposite of the film's sensitivity:**
+- **Safelight colour is the opposite of the plate's sensitivity:**
   - Red-sensitive PFG-01: dim **green** safelight, at a distance.
   - Green-sensitive VRP-M: dim deep **red** safelight.
+  - Panchromatic PFG-03C: work in total darkness, or a very dim, distant safelight you have tested.
   - Integraf sells an LED safelight ($25); a dim LED with gel works too. Test it: leave a strip
     of film under it for 5 min, process, and check for fog.
 - Trays: 3-5 photo trays one size bigger than the film. Distilled water. Nitrile gloves, goggles.
 
-## Processing: JD-2 (transmission and reflection, PFG-01 / VRP-M)
+## Processing A: JD-2 (shrinking)
 
 Stock solutions per Integraf's JD-2 article (follow the kit's own label and SDS where they differ):
 
@@ -56,7 +57,10 @@ Stock solutions per Integraf's JD-2 article (follow the kit's own label and SDS 
 
 - Steps up to the end of bleaching happen in the dark/safelight. After the bleach you can
   turn on the lights.
-- Transmission holograms can be viewed wet; let them dry fully vertically, dust-free.
+- Reflection holograms only show their final colour once fully dry. Dry vertically, dust-free.
+- **JD-2 with dichromate bleach shrinks the emulsion**, so reflection pieces replay at a shorter
+  wavelength than the laser: red recordings come back orange-gold, green come back blue-green.
+  That can be used on purpose (it is a cheap way to get gold from a red laser), but calibrate it.
 - Mixed developer lasts only hours. Stock solutions keep for months in full, sealed bottles in a
   fridge.
 - **Dichromate is toxic and a carcinogen.** Read [safety.md](safety.md). Collect used bleach for
@@ -64,9 +68,17 @@ Stock solutions per Integraf's JD-2 article (follow the kit's own label and SDS 
 - Photographer's Formulary makes the JD-2 kit (US). A copper-sulfate-bleach kit (JD-4) avoids
   dichromate but was listed as discontinued at Adorama when checked.
 
+## Processing B: non-shrinking (colour-accurate, needed for TEA)
+
+A CWC2-type developer followed by a rehalogenating bleach keeps the emulsion thickness close to
+what it was at exposure, so replay stays near the laser colour. This is the process the TEA
+pseudo-colour method assumes ([color.md](color.md)). Formulas and variants are collected in
+MIT's [holography chemistry notes](https://ocw.mit.edu/courses/mas-450-holographic-imaging-spring-2003/e30908f40fc49f2ee3f4bfa1c1d0b5ed_holochemistry.pdf)
+and on [HoloWiki](https://holowiki.org/). Mix from the source you follow and read every SDS.
+
 ## Bayfol HX (no chemistry)
 
-Expose as above (needs more energy, so expect longer exposures; bracket), then cure under
-UV / bright white light per Covestro's datasheet. No darkroom trays, no chemical waste. The
-image is permanent after curing. A good first test for the green laser while waiting on
-silver-halide stock.
+Expose (photopolymer needs much more energy than silver halide, so expect longer exposures and
+bracket), then cure under UV / bright white light per Covestro's datasheet. No darkroom trays, no
+chemical waste, and no shrinkage, so the colour stays near the laser's. It does not take TEA, so
+colour comes only from the laser wavelengths (or from stacking plates).

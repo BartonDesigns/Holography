@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <title>Still reflection hologram: single-beam Denisyuk layout (side view)</title>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/>
+        </marker>
+        <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+        </marker>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d6dbd8"/><stop offset="1" stop-color="#7d8682"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="960" height="560" fill="#0a0a0a"/>
+    <text x="40" y="44" fill="#ffffff" font-size="22" font-weight="700">Still reflection hologram: Denisyuk (side view)</text>
+    <text x="40" y="68" fill="rgba(255,255,255,0.6)" font-size="13">One beam passes through the plate, lights the object behind it, and the light it scatters back interferes with the incoming beam. Not to scale.</text>
+
+    <!-- table -->
+    <rect x="30" y="470" width="900" height="22" rx="4" fill="#1a1a1a" stroke="rgba(255,255,255,0.15)"/>
+    <text x="46" y="512" fill="rgba(255,255,255,0.45)" font-size="12">Rigid breadboard on isolators, enclosed against air currents</text>
+
+    <!-- laser on a raised block -->
+    <rect x="80" y="128" width="70" height="342" fill="#151515" stroke="rgba(255,255,255,0.1)"/>
+    <rect x="60" y="90" width="110" height="38" rx="6" fill="#2a2a2a" stroke="#01a982" stroke-width="2"/>
+    <text x="115" y="114" fill="#ffffff" font-size="13" font-weight="600" text-anchor="middle">LASER</text>
+    <text x="115" y="148" fill="rgba(255,255,255,0.6)" font-size="11" text-anchor="middle">532 nm SLM</text>
+    <text x="115" y="162" fill="rgba(255,255,255,0.6)" font-size="11" text-anchor="middle">(or red)</text>
+
+    <!-- shutter -->
+    <rect x="200" y="90" width="8" height="38" fill="#f59e0b"/>
+    <text x="204" y="84" fill="#f59e0b" font-size="11" text-anchor="middle">shutter</text>
+
+    <!-- narrow beam -->
+    <line x1="170" y1="109" x2="290" y2="109" stroke="#4ade80" stroke-width="2.5"/>
+
+    <!-- spatial filter -->
+    <rect x="290" y="96" width="40" height="26" rx="4" fill="#2a2a2a" stroke="rgba(255,255,255,0.5)"/>
+    <text x="310" y="84" fill="rgba(255,255,255,0.8)" font-size="11" text-anchor="middle">spatial filter</text>
+
+    <!-- expanding beam, tilted down at ~45 deg toward the plate -->
+    <polygon points="330,109 640,240 640,450" fill="#4ade80" fill-opacity="0.16"/>
+    <line x1="330" y1="109" x2="636" y2="343" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+    <text x="400" y="232" fill="#4ade80" font-size="12" transform="rotate(37 400 232)">expanded beam, ~45° from above</text>
+
+    <!-- plate -->
+    <rect x="640" y="240" width="8" height="210" fill="#93c5fd" fill-opacity="0.5" stroke="#93c5fd"/>
+    <text x="644" y="228" fill="#93c5fd" font-size="12" font-weight="600" text-anchor="middle">PLATE</text>
+    <text x="616" y="470" fill="rgba(255,255,255,0.6)" font-size="11" text-anchor="end">emulsion faces the object →</text>
+
+    <!-- object right behind plate -->
+    <rect x="660" y="300" width="34" height="120" rx="4" fill="url(#metal)"/>
+    <rect x="694" y="300" width="60" height="170" fill="#151515" stroke="rgba(255,255,255,0.1)"/>
+    <text x="700" y="292" fill="#ffffff" font-size="12" font-weight="600">OBJECT</text>
+    <text x="700" y="438" fill="rgba(255,255,255,0.6)" font-size="11">0-15 mm behind,</text>
+    <text x="700" y="452" fill="rgba(255,255,255,0.6)" font-size="11">glued to a heavy block</text>
+
+    <!-- scattered light back -->
+    <g stroke="#86efac" stroke-width="1.5" fill="none" opacity="0.8">
+        <path d="M660,330 L648,320" marker-end="url(#arrow)"/>
+        <path d="M660,360 L648,360" marker-end="url(#arrow)"/>
+        <path d="M660,390 L648,400" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- replay inset -->
+    <rect x="770" y="110" width="160" height="150" rx="10" fill="#141414" stroke="rgba(255,255,255,0.15)"/>
+    <text x="786" y="134" fill="#ffffff" font-size="13" font-weight="700">Viewing</text>
+    <circle cx="798" cy="156" r="9" fill="#fde68a"/>
+    <line x1="806" y1="162" x2="896" y2="196" stroke="#fde68a" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+    <rect x="900" y="150" width="6" height="96" fill="#93c5fd" fill-opacity="0.6"/>
+    <text x="786" y="226" fill="rgba(255,255,255,0.7)" font-size="11">one lamp from the</text>
+    <text x="786" y="241" fill="rgba(255,255,255,0.7)" font-size="11">recording angle</text>
+
+    <!-- notes -->
+    <text x="190" y="390" fill="rgba(255,255,255,0.8)" font-size="12">Recording angle = display angle.</text>
+    <text x="190" y="408" fill="rgba(255,255,255,0.8)" font-size="12">Beam even across the plate (±20%).</text>
+    <text x="190" y="426" fill="rgba(255,255,255,0.8)" font-size="12">Settle 2-5 min, then expose.</text>
+</svg>

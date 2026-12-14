@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Run a stereogram print: show each exposure on the LCD and drive the slit and shutter.
+"""Run a print: show each image on the LCD and drive the stage and shutter.
 
-Reads the manifest.csv written by `tools/stereogram_frames.py slit`, then for each row:
-    show the frame full-screen on the LCD -> MOVE slit -> WAIT settle -> EXPOSE.
+Reads the manifest.csv written by `tools/stereogram_frames.py hogel` (or `slit`), then for
+each row: show the image full-screen on the LCD -> MOVE stage -> WAIT settle -> EXPOSE.
+In the reflection printer the stage carries the plate and each row is one hogel.
 
-    python3 tools/printer/run_print.py out/slit --port /dev/ttyUSB0 --display 1 \
-        --offset-mm 30 --settle-ms 8000
-    python3 tools/printer/run_print.py out/slit --dry-run     # no hardware, prints the plan
+    python3 tools/printer/run_print.py out/g --port /dev/ttyUSB0 --display 1 \
+        --offset-mm 20 --settle-ms 2000
+    python3 tools/printer/run_print.py out/g --dry-run     # no hardware, prints the plan
 
 Needs pygame and pyserial for a real run (pip install pygame pyserial).
 Start with the shutter closed and the laser warmed up. Leave the room once it starts.
@@ -79,8 +80,8 @@ def main() -> None:
     parser.add_argument("folder", type=Path, help="folder with manifest.csv and exposure PNGs")
     parser.add_argument("--port", help="Arduino serial port, e.g. /dev/ttyUSB0 or COM3")
     parser.add_argument("--display", type=int, default=1, help="index of the LCD display")
-    parser.add_argument("--offset-mm", type=float, default=0.0, help="stage position of the strip region's left edge")
-    parser.add_argument("--settle-ms", type=int, default=8000, help="wait after each move")
+    parser.add_argument("--offset-mm", type=float, default=0.0, help="stage position of the plate's first hogel edge")
+    parser.add_argument("--settle-ms", type=int, default=2000, help="wait after each move")
     parser.add_argument("--exposure-ms", type=int, help="override the manifest exposure")
     parser.add_argument("--start", type=int, default=0, help="resume from this index")
     parser.add_argument("--dry-run", action="store_true")
@@ -104,7 +105,7 @@ def main() -> None:
         for row in rows:
             index = int(row["index"])
             exposure = args.exposure_ms or int(row["exposure_ms"])
-            position = args.offset_mm + float(row["slit_center_mm"])
+            position = args.offset_mm + float(row.get("position_mm") or row["slit_center_mm"])
             print(f"[{index + 1}/{int(rows[-1]['index']) + 1}] {row['file']} at {position:.2f} mm")
             rig.show(args.folder / row["file"])
             rig.command(f"MOVE {position:.3f}")

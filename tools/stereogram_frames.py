@@ -2,19 +2,23 @@
 """Turn an animation (PNG/JPG sequence or GIF) into frames for a holographic stereogram.
 
 Modes
-    slit   Exposure frames for a two-step slit-master (H1) printer, plus manifest.csv
-           with the slit position for every exposure. See docs/animated-holograms.md, option B.
-    hogel  Per-hogel direction images for a one-step horizontal-parallax printer
-           (view-to-hogel transposition). Option C.
+    hogel  Per-hogel direction images for the one-step reflection printer
+           (docs/animated-reflection-printer.md), fitted to the LCD, plus manifest.csv with
+           the stage position of every hogel. This is the main mode.
     quilt  A grid of views (Looking Glass "quilt" layout, also a handy contact sheet)
            for previewing depth and motion before printing.
+    slit   Exposure frames for a two-step slit-master (H1) printer, plus manifest.csv
+           with the slit position for every exposure (archived two-step method).
+
+Colour: render in colour and print one pass per channel with --channel r, g or b
+(docs/color.md). The default, luma, is for single-colour prints.
 
 Examples
+    python3 tools/stereogram_frames.py hogel renders/ out/g --views 120 --hogels 125 \
+        --lcd 1440x2560 --pitch-mm 0.4 --channel g --gamma 1.8 --pingpong
+    python3 tools/stereogram_frames.py quilt renders/ out/quilt.png --cols 8 --rows 6
     python3 tools/stereogram_frames.py slit renders/ out/slit --count 120 --pitch-mm 2 \
         --lcd 1620x2560 --gamma 1.8 --mirror
-    python3 tools/stereogram_frames.py slit loop.gif out/slit --count 60 --pingpong
-    python3 tools/stereogram_frames.py hogel renders/ out/hogel --views 23 --hogels 127
-    python3 tools/stereogram_frames.py quilt renders/ out/quilt.png --cols 8 --rows 6
 
 Needs Pillow (pip install pillow). For video input, extract frames first:
     ffmpeg -i turntable.mp4 frames/%04d.png
@@ -56,12 +60,26 @@ def resample(frames: list[Image.Image], count: int, pingpong: bool) -> list[Imag
     return [sequence[round(i * last / (count - 1))] for i in range(count)]
 
 
-def to_exposure(image: Image.Image, gamma: float, mirror: bool) -> Image.Image:
-    """Grayscale, apply exposure gamma, optional left-right mirror."""
-    gray = ImageOps.grayscale(image)
-    if gamma != 1.0:
-        lut = [round(255 * (v / 255) ** gamma) for v in range(256)]
-        gray = gray.point(lut)
+CHANNELS = ("luma", "r", "g", "b")
+
+
+def channel(image: Image.Image, name: str) -> Image.Image:
+    """One exposure channel: luminance for single-colour prints, or the R, G or B plane."""
+    if name == "luma":
+        return ImageOps.grayscale(image)
+    return image.getchannel(name.upper())
+
+
+def apply_gamma(gray: Image.Image, gamma: float) -> Image.Image:
+    if gamma == 1.0:
+        return gray
+    lut = [round(255 * (v / 255) ** gamma) for v in range(256)]
+    return gray.point(lut)
+
+
+def to_exposure(image: Image.Image, gamma: float, mirror: bool, name: str = "luma") -> Image.Image:
+    """Pick the channel, apply exposure gamma, optional left-right mirror."""
+    gray = apply_gamma(channel(image, name), gamma)
     return ImageOps.mirror(gray) if mirror else gray
 
 
@@ -88,7 +106,7 @@ def run_slit(args: argparse.Namespace) -> None:
         writer = csv.writer(handle)
         writer.writerow(["index", "file", "slit_center_mm", "exposure_ms"])
         for index, frame in enumerate(frames):
-            image = to_exposure(frame, args.gamma, args.mirror)
+            image = to_exposure(frame, args.gamma, args.mirror, args.channel)
             if lcd:
                 image = fit_to_lcd(image, lcd)
             name = f"exposure_{index:04d}.png"
@@ -100,27 +118,46 @@ def run_slit(args: argparse.Namespace) -> None:
 
 
 def run_hogel(args: argparse.Namespace) -> None:
-    """Transpose views into per-hogel images for horizontal-parallax strip hogels.
+    """Transpose views into per-hogel direction images for horizontal-parallax line hogels.
 
     Input: V views (left-most camera first), each resampled to H columns (one per hogel).
-    Output: H images, each V columns wide; column k of hogel j = column j of view k.
-    Rows pass through unchanged. Orientation of both axes depends on your optics: make one
-    test print and use --flip-views / --flip-hogels to correct it.
+    Hogel j's image is V columns wide: column k = column j of view k. Rows (height on the
+    plate) pass through. With --lcd, each image is stretched to fill the LCD exactly, using
+    nearest-neighbour sampling across the view axis so every view stays a clean band of
+    columns. The orientation of all three axes depends on your optics: make one test print
+    and correct it with --flip-views, --flip-hogels and --flip-rows.
     """
-    views = resample(load_frames(args.source), args.views, False)
-    height = args.height or views[0].height
-    columns = [ImageOps.grayscale(v).resize((args.hogels, height), Image.Resampling.LANCZOS) for v in views]
+    views = resample(load_frames(args.source), args.views, args.pingpong)
+    lcd = parse_size(args.lcd) if args.lcd else None
+    height = args.height or (lcd[1] if lcd else views[0].height)
+    planes = [
+        channel(v, args.channel).resize((args.hogels, height), Image.Resampling.LANCZOS)
+        for v in views
+    ]
     if args.flip_views:
-        columns.reverse()
+        planes.reverse()
     out: Path = args.out
     out.mkdir(parents=True, exist_ok=True)
     order = range(args.hogels - 1, -1, -1) if args.flip_hogels else range(args.hogels)
-    for index, j in enumerate(order):
-        hogel = Image.new("L", (args.views, height), 0)
-        for k, view in enumerate(columns):
-            hogel.paste(view.crop((j, 0, j + 1, height)), (k, 0))
-        hogel.save(out / f"hogel_{index:04d}.png")
-    print(f"{args.hogels} hogel images of {args.views}x{height} -> {out}")
+    with open(out / "manifest.csv", "w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["index", "file", "position_mm", "exposure_ms", "channel"])
+        for index, j in enumerate(order):
+            hogel = Image.new("L", (args.views, height), 0)
+            for k, plane in enumerate(planes):
+                hogel.paste(plane.crop((j, 0, j + 1, height)), (k, 0))
+            if args.flip_rows:
+                hogel = ImageOps.flip(hogel)
+            if lcd:
+                hogel = hogel.resize(lcd, Image.Resampling.NEAREST)
+            hogel = apply_gamma(hogel, args.gamma)
+            name = f"hogel_{index:04d}.png"
+            hogel.save(out / name)
+            position = (index + 0.5) * args.pitch_mm
+            writer.writerow([index, name, f"{position:.3f}", args.exposure_ms, args.channel])
+    size = f"{lcd[0]}x{lcd[1]}" if lcd else f"{args.views}x{height}"
+    width = args.hogels * args.pitch_mm
+    print(f"{args.hogels} hogel images ({size}, channel {args.channel}), plate {width:.1f} mm wide -> {out}")
 
 
 def run_quilt(args: argparse.Namespace) -> None:
@@ -154,16 +191,24 @@ def main() -> None:
     slit.add_argument("--exposure-ms", type=int, default=1000, help="written to the manifest")
     slit.add_argument("--mirror", action="store_true", help="flip left-right (the LCD is seen from behind)")
     slit.add_argument("--pingpong", action="store_true", help="play forward then back")
+    slit.add_argument("--channel", choices=CHANNELS, default="luma", help="colour channel to expose")
     slit.set_defaults(func=run_slit)
 
-    hogel = sub.add_parser("hogel", help="per-hogel images for a one-step HPO printer")
-    hogel.add_argument("source", type=Path)
+    hogel = sub.add_parser("hogel", help="per-hogel images for the one-step reflection printer")
+    hogel.add_argument("source", type=Path, help="folder of frames, or a GIF")
     hogel.add_argument("out", type=Path)
-    hogel.add_argument("--views", type=int, required=True, help="views per hogel")
+    hogel.add_argument("--views", type=int, required=True, help="views per hogel (= animation frames)")
     hogel.add_argument("--hogels", type=int, required=True, help="hogel columns across the plate")
-    hogel.add_argument("--height", type=int, help="rows per hogel image (default: source height)")
+    hogel.add_argument("--pitch-mm", type=float, default=0.4, help="hogel pitch = stage step, mm")
+    hogel.add_argument("--lcd", help="LCD resolution, e.g. 1440x2560; each hogel image fills it")
+    hogel.add_argument("--height", type=int, help="rows per hogel before fitting (default: LCD or source height)")
+    hogel.add_argument("--channel", choices=CHANNELS, default="luma", help="colour channel to expose")
+    hogel.add_argument("--gamma", type=float, default=1.0, help="exposure gamma for this channel")
+    hogel.add_argument("--exposure-ms", type=int, default=100, help="written to the manifest")
+    hogel.add_argument("--pingpong", action="store_true", help="play forward then back")
     hogel.add_argument("--flip-views", action="store_true")
     hogel.add_argument("--flip-hogels", action="store_true")
+    hogel.add_argument("--flip-rows", action="store_true", help="for optics that invert the image vertically")
     hogel.set_defaults(func=run_hogel)
 
     quilt = sub.add_parser("quilt", help="Looking Glass quilt / contact sheet preview")

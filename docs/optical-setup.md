@@ -1,90 +1,79 @@
 # Optical setup
 
-## 1. Vibration-isolated sandbox table
+The same table, lasers and beam-conditioning optics serve the still Denisyuk setup and the
+animated printer.
 
-Interference fringes on the film are about λ / (2 sin(θ/2)) apart: under 1 µm for typical angles.
-If anything on the table moves by more than ~1/4 of a wavelength (~130 nm at 532 nm) during the
-exposure, the fringes smear and the hologram goes dark. The table's whole job is stillness.
+## 1. Table: rigid breadboard on isolators
 
-### Build (fits plates up to 30 x 40 cm)
+Reflection fringes are about λ/2 apart (~0.27 µm at 532 nm), so anything that moves by ~100 nm
+during an exposure washes the hologram out. The printer adds a second need: mounts that return to
+the same place every time, for thousands of exposures.
 
 | Layer | Spec | Notes |
 |---|---|---|
-| Floor | Ground floor or concrete slab | Avoid suspended wooden floors; avoid running HVAC, fridges, washers |
-| Isolators | 4-6 half-inflated inner tubes (wheelbarrow / small car), or 12-16 tennis balls | Soft enough that the table rocks slowly (~2-3 Hz) when pushed |
-| Base | 2 layers of 3/4" plywood glued and screwed, or a 2"-thick concrete paver slab | Mass is good |
-| Sandbox | Plywood box, ~120 x 80 cm inside, 15-20 cm deep, sealed seams | Sized so laser + optics + object + film all fit |
-| Sand | Clean dry play sand or silica sand, ~150-250 kg | Must be **dry**; wet sand creeps |
-| Optics posts | 1/2"-1" PVC pipe, pushed 10-15 cm into sand | Hot-glue or clamp mounts to the pipe tops |
+| Floor | Ground floor or slab | Away from HVAC, fridges, washers, foot traffic |
+| Isolators | 4-6 half-inflated wheelbarrow inner tubes, or sorbothane pads | The table should rock slowly (~2-3 Hz) when pushed |
+| Mass | A 5 cm paver or concrete slab, or two layers of glued 3/4" plywood | Under the breadboard |
+| Breadboard | Steel or aluminium, M6 or 1/4-20 tapped, 60 x 90 cm or larger | Used ones are common (eBay, lab surplus, ~$200-600). Everything bolts down |
+| Enclosure | Foam board or cardboard skirt and lid | Stops air currents, which matter as much as floor vibration |
 
-A 120 x 80 cm box holds the ~1-1.5 m beam paths a 12"x16" H1 needs.
+Budget alternative for still pieces only: the classic sandbox (dry sand box on inner tubes, optics
+on PVC posts). The printer's LCD, lenses, slit and stage must still share one rigid plate set on
+the sand.
 
 ### Stability test: Michelson interferometer
-1. On the table, split the beam with a glass slide, send each half to a small mirror on a post,
-   recombine on the slide, and expand onto a white card with a short-focus lens.
-2. You'll see circular or straight fringes.
-3. Walk away, wait 2-5 minutes, then watch from a distance (or a phone camera on a tripod off the
-   table). The fringes must stay put for at least 2x your planned exposure time.
-4. Tap the table: fringes go wild, then should settle within a minute or two.
+1. Split the beam with a glass slide, send each half to a small mirror, recombine, and expand onto
+   a white card.
+2. Walk away, wait 2-5 minutes, then watch from off the table (phone on a tripod). The fringes
+   must stay put for at least 2x the exposure. For the printer, also run the stage one step and
+   time how long the fringes take to settle: that is your `--settle-ms`.
+3. Fix-list for drift: air currents (close the enclosure, HVAC off), loose mounts, laser not
+   warmed up (30-60 min for DPSS), people walking.
 
-Fix-list if they drift: thermal air currents (enclose the table with a cardboard skirt, turn off
-HVAC), loose mounts, damp sand, people walking, and laser warm-up (give DPSS lasers 30-60 min).
+## 2. Lasers
 
-## 2. Laser
-
-| Spec | Phase 1 (red) | Phase 2 (green, reference look) |
-|---|---|---|
-| Wavelength | 633-660 nm | 532 nm |
-| Power | 5-50 mW | 50-100 mW |
-| Longitudinal mode | Single (test it) | **Single (SLM)**, spec'd |
-| Coherence length | >= 20 cm measured | >= 30 cm, ideally >= 1 m |
-| Polarization | Linear | Linear (> 100:1) |
-| Beam | TEM00 | TEM00, M² < 1.2 |
-
-Mount the laser on its own heavy block (sandbag or paver) on the sand, not on a PVC post.
-
-### Coherence test (do this before buying film)
-Use the Michelson from the table test. Move one mirror further back to create a path difference.
-Fringe contrast should stay high at the path difference you'll use (target: 2x the object's
-depth plus slop, so ~25-30 cm for a gearbox part). If contrast collapses or flickers as the laser
-warms up, the laser is mode-hopping. Fix the temperature/current, or use a different laser.
-
-A quick alternative from one builder: bounce an expanded beam off a microscope slide and look
-at the fringes formed by its front and back surfaces. That only checks a few mm of path
-difference, so it's a go/no-go screen, not a pass.
-
-## 3. Optics list (H1 transmission)
-
-| Part | Spec | Purpose | Budget option |
+| Spec | Green (stage 1) | Red (stage 2) | Blue (stage 3) |
 |---|---|---|---|
-| Shutter | Card on a hinge, or a solenoid/servo flag | Opens/closes exposure without touching the table | Black card + string, or a hobby servo |
-| Beam splitter | Variable (wedge-coated) ideal; else uncoated glass slide (~4-8% reflection) or a 50/50 cube | Split reference and object beams | Glass slide + ND filters to tune ratio |
-| Front-surface mirrors | 25-50 mm, λ/4 or better | Steer beams | Surplus first-surface mirrors |
-| Beam expanders | Short-focus negative lens or microscope objective (10-20x) | Spread beams to cover film and object | Plano-concave lens, -6 to -12 mm |
-| Spatial filter (optional, Phase 2) | 10-20x objective + 15-25 µm pinhole on an XY mount | Removes speckle noise / dirt rings from the reference | Skip in Phase 1 |
-| Film holder | Two sheets of clean glass (A3) in a heavy stand, or a vacuum/clip holder | Keeps film flat and still | Two picture-frame glass sheets + binder clips |
-| Object mount | Heavy base buried in sand; hot-glue the object down | Object can't move during exposure | Hot glue onto a brick |
-| Light meter | Photodiode meter, or a phone lux app as a relative gauge | Set beam ratio and exposure time | Cheap optical power meter |
-| Black flocking / card | Matte black | Kill stray reflections | Black foam board |
+| Wavelength | 532 nm | 633-640 nm | 457 nm |
+| Type | DPSS, single longitudinal mode | Stabilized HeNe, VHG-stabilized diode, or SLM DPSS/diode | DPSS, single longitudinal mode |
+| Power | 50-100 mW | 20-50 mW (HeNe: whatever you can get, fine for small prints) | 50-100 mW |
+| Coherence | ≥ 30 cm | ≥ 30 cm | ≥ 30 cm |
+| Polarization | Linear, > 100:1 | Linear | Linear |
+| Beam | TEM00 | TEM00 | TEM00 |
 
-## 4. H1 transmission layout
+- Insist on "single longitudinal mode" and a stated coherence length in writing. Multi-mode
+  "low noise" lasers fail.
+- Mount each laser on its own heavy block and let it warm up fully before every session.
+- Combine colours with dichroic mirrors (longpass at ~500 nm and ~590 nm) before the shared optics.
+  Give each laser its own shutter.
 
-See [the layout diagram](../diagrams/h1-transmission-layout.svg).
+### Coherence test (before buying film)
+Use the Michelson. Move one mirror back to create a path difference of ~30 cm. Fringe contrast
+must stay high and steady as the laser warms up. If it flickers or collapses, the laser is
+mode-hopping: fix temperature and current, or return it.
 
-Beam path, in order:
-- **Reference:** laser → shutter → beam splitter (straight through) → M1 → L1 expander / spatial filter → film.
-- **Object:** beam splitter (reflected) → M2 → L2 expander → object → scattered light → film.
+## 3. Optics
 
+| Part | Spec | Used in |
+|---|---|---|
+| Shutters | Servo flag for long exposures; solenoid or voice-coil (hard-disk actuator) for the printer's 50-200 ms hogel exposures | Both |
+| Half-wave plate + polarizing beam splitter | At each wavelength | Printer: lossless, adjustable object/reference ratio |
+| Spatial filters | 10-20x objective + 15-25 µm pinhole on an XY mount | Both: removes speckle and dirt rings |
+| Front-surface mirrors | 25-50 mm, λ/4 | Both |
+| Collimating lens | Long focal length, achromat if using several colours | Printer reference and object arms |
+| Cylindrical lenses | See [animated-reflection-printer.md](animated-reflection-printer.md) | Printer |
+| Plate holder | Rigid glass-plate clamp (still); kinematic holder on the stage (printer) | Both |
+| Photodiode power meter | Any calibrated hobby meter | Both: exposure maths |
+| Black flock / card | Matte black | Both: kill stray light |
 
-- The reference beam and object light hit the **same side** of the film (transmission).
-- Reference angle: ~35-45 degrees from the film normal. Note it; you must replay at the same angle.
-- Object to film distance: ~10-30 cm for an H1 master.
-- **Match path lengths**: measure laser → BS → object → film centre and laser → BS → film
-  centre with string. Keep the difference well inside your coherence length (aim < 5 cm).
-- **Beam ratio** (reference : object, measured at the film plane): 3:1 to 8:1 for an H1 master.
-  Too low gives intermodulation noise; too high gives a dim image.
-- Polarization: keep both beams polarized the same way (vertical, perpendicular to the table
-  plane, is easiest). Mirrors at steep angles can rotate it; check with a polarizer.
-- The object should be matte-painted or naturally diffuse. Shiny machined aluminium (like the
-  reference part) looks great, but specular highlights can saturate. Use a light grey primer
-  or dulling spray if you get hot spots.
+## 4. Layouts
+
+- **Still (Denisyuk):** laser → shutter → spatial filter → long throw at ~45° from above →
+  plate → object. See [procedure-still-reflection.md](procedure-still-reflection.md) and
+  [the diagram](../diagrams/denisyuk-layout.svg).
+- **Printer:** see [animated-reflection-printer.md](animated-reflection-printer.md) and
+  [the diagram](../diagrams/reflection-hogel-printer.svg).
+
+Both reflection layouts put the reference on the **viewer's side** of the plate and the object
+light on the **far side**. The reference angle you record at is the angle the display lamp must
+come from, so pick it for how the piece will be shown (~45° from above suits a spotlight).
