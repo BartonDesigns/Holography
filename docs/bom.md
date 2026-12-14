@@ -1,57 +1,78 @@
 # Bill of materials
 
-Prices checked **6 Dec 2026** where marked ✓ (source linked). Items marked ~ are estimates from
-typical hobby/surplus pricing and should be confirmed before ordering. Holography supplies are in
-short supply right now, so check stock first.
+Prices marked ✓ were checked in Dec 2026 (source linked). Items marked ~ are estimates from
+typical surplus and hobby pricing: confirm before ordering. Holography supplies are scarce right
+now, so check stock first.
 
-## Phase 0: learn (optional)
+## Stage 1: green, still and animated
+
+### Table and safety
+
+| Item | Qty | Price | Note |
+|---|---|---|---|
+| Optical breadboard, 60 x 90 cm, tapped | 1 | ~$200-600 used | eBay / lab surplus |
+| Paver or concrete slab + inner tubes / sorbothane | 1 set | ~$60-120 | Isolation |
+| Enclosure (foam board) | lot | ~$40 | Air currents |
+| Laser safety glasses, OD5+ at 532 nm (and later 633 / 457 nm) | 2 | ~$60-150 each | Wavelength-specific |
+| Photodiode power meter | 1 | ~$50-150 | Exposure maths |
+
+### Laser and beam optics
+
+| Item | Qty | Price | Source / note |
+|---|---|---|---|
+| 532 nm SLM DPSS, 50-100 mW, coherence ≥ 30 cm | 1 | new: quote, expect > $1,300 · used Coherent Compass 315M: ~$250 head to ~$1,500 with supply | [CNI SLM 532](https://www.cnioptics.com/holography-laser/58304424.html); used via eBay ([holowiki](https://holowiki.org/wiki/Types_of_Lasers)) |
+| Spatial filters (objective + pinhole + XY mount) | 2 | ~$100-300 each | Surplus or Thorlabs |
+| Half-wave plates 532 nm + PBS cube | 2 + 1 | ~$150-400 | Surplus cheaper |
+| Front-surface mirrors 25-50 mm + mounts | 6 | ~$100-250 | |
+| Collimating lenses | 2 | ~$40-150 | |
+| Shutters: servo flag + solenoid / voice-coil | 1 + 1 | ~$30-60 | Arduino-driven |
+
+### Printer
+
+| Item | Price |
+|---|---|
+| 5.5-6" 2K mono LCD + HDMI board | ~$40-120 |
+| Line diffuser (~1° x 30°) | ~$40-120 |
+| Cylindrical lenses (f 75 mm H, f 37.5 mm V) | ~$60-250 |
+| Ball-screw linear stage + NEMA 17 | ~$80-180 |
+| Kinematic plate holder, hogel slit | ~$40 |
+| Arduino + TMC2209 + wiring | ~$30-60 |
+
+### Media and chemistry
 
 | Item | Price | Source |
 |---|---|---|
-| Litiholo 20-Pack Hologram Kit (laser, mounts, 20 self-developing 2"x3" plates) | $239.99 ✓ | [litiholo.com](https://litiholo.com/hologram-kits.html) |
-| Or: Large-Format Studio Bundle 4x5 Max (adds reflection + 4"x5", 20 mW laser) | $559.99 ✓ | same |
+| VRP-M plates (180 x 240 mm x 6; cut down for small pieces) | €160+ + VAT ✓ in stock | [GEOLA VRP-M](https://www.geola.com/product/vrp-m-plates/) |
+| Bayfol HX test sheets | from €51 ✓ | GEOLA |
+| JD-2 developer kit | $25 ✓ | [Integraf JD kits](https://www.integraf.com/shop/jd-hologram-developer-kits), Photographer's Formulary |
+| Non-shrinking developer + rehalogenating bleach chemicals | ~$60-120 | Chemical supplier, per the formula you follow |
+| Safelight, trays, distilled water, bottles | ~$80 | |
+| Nitrile gloves, splash goggles, apron | ~$30 | |
+| Clear laminate, matte black backing, optically clear adhesive | ~$40 | Finishing |
 
-## Phase 1: table + red H1
+**Stage 1 total: ~$2,300 (used laser, surplus optics) to ~$5,500 (new laser).**
 
-| Item | Qty | Price | Source / note |
-|---|---|---|---|
-| Plywood 3/4" for base + box | 2-3 sheets | ~$150 | Hardware store |
-| Play / silica sand, dry | 150-250 kg | ~$60-100 | Hardware store |
-| Inner tubes (wheelbarrow) or tennis balls | 4-6 / 16 | ~$30-50 | |
-| PVC pipe 1/2"-1" + caps, hot glue, clamps | lot | ~$30 | |
-| Red single-mode diode laser, 633-660 nm, 5-50 mW, with adjustable collimator | 1 | ~$40-150 | Integraf's $39 650 nm holography laser ✓ is out of stock; Midwest Laser Products is Integraf's suggested alternative |
-| Constant-current driver + small heatsink/TEC (if the module isn't stable) | 1 | ~$20-60 | |
-| Glass microscope slides (beam splitter + coherence test) | box | ~$10 | |
-| Front-surface mirrors, 25-50 mm | 3-4 | ~$40-80 | Surplus Shed, eBay, AliExpress |
-| Plano-concave lenses, short focal length | 2-3 | ~$30-60 | |
-| Glass sheets for film sandwich | 2 | ~$20 | Picture-frame glass, cleaned |
-| PFG-01 film/plates 4"x5" | 6-10 | $65-135 ✓ (list price, out of stock) | [Integraf](https://integraf.com/shop/pfg-01-holographic-film-plates) / [GEOLA](https://www.geola.com/product/pfg-01-plates/) |
-| JD-2 developer kit | 1 | $25 ✓ | [Integraf JD kits](https://www.integraf.com/shop/jd-hologram-developer-kits), Photographer's Formulary |
-| LED safelight | 1 | $25 ✓ | Integraf |
-| Trays, graduates, distilled water, bottles | lot | ~$40 | |
-| Nitrile gloves, splash goggles, apron | lot | ~$30 | |
-| Laser safety glasses, OD4+ at the laser wavelength | 1-2 | ~$40-100 | Buy wavelength-specific |
-| Cheap optical power meter (photodiode) | 1 | ~$50-150 | Optional but saves film |
-| **Phase 1 total** | | **~$700-1,100** | |
+## Stage 2: the reference palette (red + green)
 
-## Phase 2: green H1, the reference look
+| Item | Price | Note |
+|---|---|---|
+| Red single-frequency laser, 633-640 nm | ~$150-500 used stabilized HeNe; quote for VHG diode / SLM modules | Coherence-test before paying |
+| Half-wave plate 633 nm, dichroic combiner (~590 nm longpass) | ~$100-250 | |
+| Second fast shutter | ~$20 | |
+| PFG-01 red plates (for stacked plates or TEA with the red laser) | list $65-135 for 4x5", out of stock at Integraf ✓ | [Integraf](https://integraf.com/shop/pfg-01-holographic-film-plates) / [GEOLA](https://www.geola.com/product/pfg-01-plates/) |
+| Triethanolamine (TEA), lab grade, 500 ml | ~$25-40 | Pseudo-colour |
+| **Stage 2 total** | **~$400-2,000** | |
 
-| Item | Qty | Price | Source / note |
-|---|---|---|---|
-| 532 nm SLM DPSS, 50-100 mW, coherence >= 30 cm | 1 | new: get a quote, expect > $1,300 · used Coherent Compass 315M: ~$250 head to ~$1,500 with supply | [CNI SLM 532](https://www.cnioptics.com/holography-laser/58304424.html); used via eBay ([holowiki](https://holowiki.org/wiki/Types_of_Lasers)) |
-| 532 nm laser safety glasses, OD4+ (OD5+ for 100 mW) | 2 | ~$60-150 | |
-| Spatial filter (10-20x objective + 15-25 µm pinhole + XY mount) | 1 | ~$100-300 | Surplus or Thorlabs |
-| Variable beam splitter or 50/50 + ND filter set | 1 | ~$50-150 | |
-| Shutter (servo flag + microcontroller timer) | 1 | ~$20 | Arduino/ESP32 + hobby servo |
-| VRP-M plates (180x240 mm x6, or 300x406 mm x6) | 1 box | €160-860 + VAT ✓ (in stock) | [GEOLA VRP-M](https://www.geola.com/product/vrp-m-plates/) |
-| VRP-M film 8"x10" x10 / 12"x16" x10 | 1 pack | $195 / $440 ✓ (list, out of stock) | [Integraf](https://integraf.com/shop/vrp-m-holographic-film-plates) |
-| Bayfol HX photopolymer test sheets | 1 | from €51 ✓ | GEOLA |
-| Larger glass sheets (A3/12"x16") for film sandwich | 2 | ~$40 | |
-| **Phase 2 total (on top of Phase 1)** | | **~$1,000 (used laser) to ~$3,500+ (new SLM laser)** | |
+## Stage 3: full colour
 
-## Re-checking prices
+| Item | Price | Note |
+|---|---|---|
+| 457 nm SLM DPSS, 50-100 mW | quote only | [CNI MSL-FN-457 class](https://findlight.net/lasers/solid-state-lasers/dpss/msl-series-457nm-blue-single-longitdinal-mode-laser) |
+| Dichroic (~500 nm longpass), 457 nm waveplate, third shutter | ~$150-300 | |
+| Panchromatic plates (PFG-03C or Ultimate) | $285 / 30 x 2.5", $535 / 25 x 4x5" list ✓ (out of stock at Integraf) | [Integraf PFG-03C](https://www.integraf.com/shop/pfg-03c-holographic-film-plates) |
 
-Prices and stock move fast in this niche. Before each order:
+## Before each order
+
 1. Check GEOLA, Integraf, Ultimate Holography, and Slavich's [dealer list](https://www.slavich.com/dealers).
 2. For lasers, confirm in writing: single longitudinal mode, coherence length, power,
    polarization ratio, and warm-up time.

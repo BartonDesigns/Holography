@@ -31,6 +31,9 @@ no splitter, very forgiving. A good Phase 1 warm-up and a nice gift-able output.
 | Pepper's ghost / phone pyramid / fan "holograms" | No (2D images) | Yes | Easy | Not true 3D. Avoid calling it a hologram |
 
 ### Recommended video path: holographic stereogram printer
+The full build plan, a faster first step (angle-multiplexed holo-GIFs), and the animation
+pipeline are in [animated-holograms.md](animated-holograms.md).
+
 1. **Source:** a recorded video of a slowly rotating object (turntable + camera), or a 3D
    animation rendered as 60-300 frames from a camera on a track or orbit. This is a natural fit
    for an animation pipeline.

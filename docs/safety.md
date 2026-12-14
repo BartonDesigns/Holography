@@ -2,11 +2,13 @@
 
 ## Lasers
 
-- A 50-100 mW 532 nm laser is **Class 3B**. The direct or mirror-reflected beam causes permanent
-  eye damage faster than you can blink. Red 5-50 mW diodes are Class 3R/3B.
+- 50-100 mW 532 nm and 457 nm lasers are **Class 3B**, and so are most of the red sources in this
+  build. The direct or mirror-reflected beam causes permanent eye damage faster than you can blink.
+- With several lasers on the table, your glasses must cover **every** wavelength in use (or swap
+  glasses and keep the other lasers shuttered). Blue 457 nm is hard to see at low power; respect it.
 - Wear **wavelength-specific laser safety glasses** while aligning: OD4+ for up to ~50 mW,
   OD5+ for 100 mW. Phone-shop "laser glasses" are not rated. Check the OD label for 532 nm
-  (or your red wavelength).
+  (and 633-640 / 457 nm when those lasers are on the table).
 - Alignment-only trick: align at low power (or through an ND filter), then remove the filter.
 - Keep beams at table height, below seated/standing eye level, and never bend down to the
   beam plane. Take off watches and rings; they make stray reflections.
@@ -22,6 +24,7 @@
   Nitrile gloves, splash goggles, and an apron. Mix powders with a dust mask in a ventilated area.
   Never let it touch skin.
 - **Catechol (JD-2 developer)** is toxic by skin contact and harmful if swallowed. Same PPE.
+- **Triethanolamine (TEA)** irritates skin and eyes. Gloves and goggles while mixing and soaking.
 - Read every SDS that comes with the kit; the kit's instructions override these notes.
 - Label every bottle. Store chemicals away from food, kids, and pets; a dedicated fridge shelf
   for stock solutions and film.
@@ -33,5 +36,7 @@
 
 - Diode lasers die from static and current spikes: use a proper constant-current driver with
   soft start, and ground yourself.
-- A sandbox table weighs 200-300 kg. Build it where it will live; check floor loading on
-  anything above ground level.
+- A slab and steel breadboard (or a sandbox) can weigh 100-300 kg. Build it where it will live;
+  check floor loading on anything above ground level.
+- The printer runs unattended for minutes at a time with a Class 3B beam on. Close the enclosure
+  and lock the room before starting a print.

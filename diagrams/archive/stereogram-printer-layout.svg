@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <title>Two-step stereogram printer: H1 slit-master layout (top view)</title>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/>
+        </marker>
+        <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+        </marker>
+    </defs>
+
+    <rect width="960" height="620" fill="#0a0a0a"/>
+    <text x="40" y="44" fill="#ffffff" font-size="22" font-weight="700">Stereogram printer: H1 slit master (top view)</text>
+    <text x="40" y="68" fill="rgba(255,255,255,0.6)" font-size="13">Frame i on the LCD exposes strip i through the slit. Step the slit, show the next frame, repeat. Not to scale.</text>
+
+    <!-- sandbox -->
+    <rect x="30" y="90" width="900" height="470" rx="12" fill="#1a1a1a" stroke="rgba(255,255,255,0.15)" stroke-dasharray="6 6"/>
+    <text x="46" y="548" fill="rgba(255,255,255,0.4)" font-size="12">Same sandbox table as the H1 build</text>
+
+    <!-- expanded object beam into diffuser + LCD -->
+    <polygon points="330,470 420,420 420,540" fill="#4ade80" fill-opacity="0.14"/>
+    <!-- diffuse light from LCD to H1 -->
+    <polygon points="452,420 452,540 800,330 800,330" fill="#86efac" fill-opacity="0.07"/>
+    <polygon points="452,420 452,540 800,370 800,370" fill="#86efac" fill-opacity="0.10"/>
+    <!-- expanded reference beam -->
+    <polygon points="610,170 806,250 806,470" fill="#4ade80" fill-opacity="0.14"/>
+
+    <!-- narrow beams -->
+    <g stroke="#4ade80" stroke-width="2.5" fill="none">
+        <line x1="150" y1="300" x2="226" y2="300"/>
+        <line x1="226" y1="300" x2="464" y2="300"/>
+        <line x1="470" y1="300" x2="602" y2="176" marker-end="url(#arrow)"/>
+        <line x1="226" y1="306" x2="226" y2="474"/>
+        <line x1="232" y1="480" x2="322" y2="480" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- laser -->
+    <rect x="60" y="282" width="90" height="36" rx="6" fill="#2a2a2a" stroke="#01a982" stroke-width="2"/>
+    <text x="105" y="305" fill="#ffffff" font-size="13" font-weight="600" text-anchor="middle">LASER</text>
+    <text x="105" y="338" fill="rgba(255,255,255,0.6)" font-size="11" text-anchor="middle">532 nm SLM</text>
+
+    <!-- shutter -->
+    <rect x="170" y="286" width="8" height="28" fill="#f59e0b"/>
+    <text x="174" y="276" fill="#f59e0b" font-size="11" text-anchor="middle">shutter</text>
+
+    <!-- beam splitter -->
+    <line x1="212" y1="286" x2="240" y2="314" stroke="#3b82f6" stroke-width="5"/>
+    <text x="250" y="284" fill="#3b82f6" font-size="11">beam splitter</text>
+
+    <!-- mirror bottom-left -->
+    <line x1="212" y1="466" x2="240" y2="494" stroke="#e5e7eb" stroke-width="5"/>
+    <text x="150" y="514" fill="rgba(255,255,255,0.7)" font-size="11">mirror</text>
+
+    <!-- reference mirror -->
+    <line x1="452" y1="286" x2="484" y2="314" stroke="#e5e7eb" stroke-width="5"/>
+    <text x="440" y="276" fill="rgba(255,255,255,0.7)" font-size="11">reference mirror</text>
+
+    <!-- reference expander -->
+    <ellipse cx="606" cy="172" rx="5" ry="14" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="620" y="160" fill="#8b5cf6" font-size="11">expander / spatial filter</text>
+    <text x="680" y="210" fill="rgba(255,255,255,0.6)" font-size="11">reference beam, 30-45°</text>
+
+    <!-- object expander -->
+    <ellipse cx="328" cy="480" rx="5" ry="14" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="300" y="512" fill="#8b5cf6" font-size="11">expander</text>
+
+    <!-- diffuser + LCD -->
+    <rect x="420" y="420" width="10" height="120" fill="rgba(255,255,255,0.35)"/>
+    <rect x="434" y="420" width="16" height="120" fill="#2a2a2a" stroke="#01a982" stroke-width="2"/>
+    <text x="396" y="408" fill="rgba(255,255,255,0.7)" font-size="11">ground glass</text>
+    <text x="458" y="460" fill="#01a982" font-size="12" font-weight="600">LCD</text>
+    <text x="458" y="476" fill="rgba(255,255,255,0.6)" font-size="11">frame i</text>
+    <text x="458" y="492" fill="rgba(255,255,255,0.6)" font-size="11">(from laptop)</text>
+
+    <!-- H1 plate -->
+    <rect x="806" y="230" width="10" height="260" fill="#01a982" fill-opacity="0.35" stroke="#01a982" stroke-width="2"/>
+    <text x="826" y="226" fill="#01a982" font-size="13" font-weight="600">H1 plate</text>
+    <text x="826" y="244" fill="rgba(255,255,255,0.6)" font-size="11">strip region</text>
+
+    <!-- slit mask -->
+    <rect x="794" y="230" width="6" height="96" fill="#111827" stroke="rgba(255,255,255,0.4)"/>
+    <rect x="794" y="344" width="6" height="146" fill="#111827" stroke="rgba(255,255,255,0.4)"/>
+    <rect x="806" y="326" width="10" height="18" fill="#4ade80"/>
+    <text x="826" y="340" fill="#4ade80" font-size="12" font-weight="600">strip i</text>
+    <text x="826" y="356" fill="rgba(255,255,255,0.6)" font-size="11">exposed now</text>
+
+    <!-- stepper movement -->
+    <line x1="770" y1="300" x2="770" y2="380" stroke="#f59e0b" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+    <text x="700" y="400" fill="#f59e0b" font-size="11">slit mask on stepper</text>
+    <text x="700" y="414" fill="rgba(255,255,255,0.6)" font-size="11">1-3 mm in front, not touching</text>
+
+    <!-- distance -->
+    <line x1="452" y1="560" x2="806" y2="560" stroke="rgba(255,255,255,0.3)" stroke-dasharray="3 4"/>
+    <text x="560" y="580" fill="rgba(255,255,255,0.6)" font-size="11">LCD-to-H1 distance (sets the viewing angle)</text>
+
+    <!-- controller -->
+    <rect x="560" y="100" width="190" height="40" rx="6" fill="#2a2a2a" stroke="rgba(255,255,255,0.2)"/>
+    <text x="655" y="118" fill="#ffffff" font-size="11" text-anchor="middle">Laptop + Arduino, not on the sand</text>
+    <text x="655" y="132" fill="rgba(255,255,255,0.6)" font-size="10" text-anchor="middle">show frame, move slit, settle, expose</text>
+</svg>
